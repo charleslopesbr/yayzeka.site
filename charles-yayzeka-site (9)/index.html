@@ -432,11 +432,10 @@
   <button class="lang-btn" data-set-lang="en">EN</button><button class="lang-btn" data-set-lang="pt">PT</button>
 </div>
 
-<!-- E-mail menu: clicking any e-mail link offers Gmail, Outlook, the computer's mail app, or copying the address. -->
+<!-- E-mail menu: clicking any e-mail link offers Gmail, Outlook or copying the address. -->
 <div class="mail-menu" id="mail-menu" role="menu" hidden>
   <a role="menuitem" class="mm-gmail" target="_blank" rel="noopener">Gmail</a>
   <a role="menuitem" class="mm-outlook" target="_blank" rel="noopener">Outlook</a>
-  <a role="menuitem" class="mm-app"><span data-pt="App de e-mail" data-en="Mail app">Mail app</span></a>
   <button role="menuitem" type="button" class="mm-copy"><span data-pt="Copiar endereço" data-en="Copy address">Copy address</span></button>
 </div>
 
@@ -1180,7 +1179,6 @@
     const q = encodeURIComponent;
     mailMenu.querySelector('.mm-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(to) + '&su=' + q(subject);
     mailMenu.querySelector('.mm-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + q(to) + '&subject=' + q(subject);
-    mailMenu.querySelector('.mm-app').href = link.href;
     mailMenu.dataset.to = to;
     mailMenu.hidden = false;
     const r = (link.querySelector('.contact-value') || link).getBoundingClientRect();
