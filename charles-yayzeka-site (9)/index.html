@@ -263,6 +263,19 @@
   .social-row .tile{ scroll-snap-align:start; aspect-ratio:9/16; background:var(--panel); position:relative; overflow:hidden; }
   .social-row iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 
+  /* E-mail chooser menu */
+  .mail-menu{
+    position:fixed; z-index:300; min-width:200px; padding:6px;
+    background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.18); display:flex; flex-direction:column;
+  }
+  .mail-menu[hidden]{ display:none; }
+  .mail-menu a, .mail-menu button{
+    display:block; width:100%; text-align:left; background:none; border:0; cursor:pointer;
+    font:inherit; font-size:15px; font-weight:500; color:inherit; padding:10px 12px; border-radius:9px;
+  }
+  .mail-menu a:hover, .mail-menu button:hover, .mail-menu a:focus-visible, .mail-menu button:focus-visible{ background:var(--panel); outline:none; }
+
   /* Last card: "More projects on my Instagram" */
   .more-frame{
     display:flex; flex-direction:column; justify-content:space-between; padding:clamp(18px, 2vw, 28px);
@@ -417,6 +430,14 @@
 <div class="lang-float" role="group" aria-label="Language">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg>
   <button class="lang-btn" data-set-lang="en">EN</button><button class="lang-btn" data-set-lang="pt">PT</button>
+</div>
+
+<!-- E-mail menu: clicking any e-mail link offers Gmail, Outlook, the computer's mail app, or copying the address. -->
+<div class="mail-menu" id="mail-menu" role="menu" hidden>
+  <a role="menuitem" class="mm-gmail" target="_blank" rel="noopener">Gmail</a>
+  <a role="menuitem" class="mm-outlook" target="_blank" rel="noopener">Outlook</a>
+  <a role="menuitem" class="mm-app"><span data-pt="App de e-mail" data-en="Mail app">Mail app</span></a>
+  <button role="menuitem" type="button" class="mm-copy"><span data-pt="Copiar endereço" data-en="Copy address">Copy address</span></button>
 </div>
 
 <main id="top">
@@ -1148,6 +1169,54 @@
     }
   });
   briefForm.addEventListener('input', e => e.target.classList.remove('invalid'));
+
+  // ---------- e-mail links: choose Gmail, Outlook, mail app or copy ----------
+  const mailMenu = document.getElementById('mail-menu');
+  let mailOpener = null;
+  function openMailMenu(link) {
+    const url = new URL(link.href);
+    const to = decodeURIComponent(url.pathname);
+    const subject = url.searchParams.get('subject') || '';
+    const q = encodeURIComponent;
+    mailMenu.querySelector('.mm-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + q(to) + '&su=' + q(subject);
+    mailMenu.querySelector('.mm-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + q(to) + '&subject=' + q(subject);
+    mailMenu.querySelector('.mm-app').href = link.href;
+    mailMenu.dataset.to = to;
+    mailMenu.hidden = false;
+    const r = (link.querySelector('.contact-value') || link).getBoundingClientRect();
+    const w = mailMenu.offsetWidth, h = mailMenu.offsetHeight;
+    let left = r.left + r.width / 2 > innerWidth / 2 ? r.right - w : r.left;
+    left = Math.min(Math.max(8, left), innerWidth - w - 8);
+    let top = r.bottom + 8;
+    if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+    mailMenu.style.left = left + 'px'; mailMenu.style.top = top + 'px';
+    mailOpener = link;
+    mailMenu.querySelector('a').focus();
+  }
+  function closeMailMenu(refocus) {
+    if (mailMenu.hidden) return;
+    mailMenu.hidden = true;
+    if (refocus && mailOpener) mailOpener.focus();
+  }
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="mailto:"]');
+    if (link && !mailMenu.contains(link)) { e.preventDefault(); e.stopPropagation(); openMailMenu(link); return; }
+    if (mailMenu.contains(e.target)) {
+      const copy = e.target.closest('.mm-copy');
+      if (copy) {
+        const label = copy.querySelector('span');
+        const done = () => { label.textContent = t('Copied!', 'Copiado!'); setTimeout(() => { label.textContent = t('Copy address', 'Copiar endereço'); closeMailMenu(true); }, 900); };
+        if (navigator.clipboard) navigator.clipboard.writeText(mailMenu.dataset.to).then(done, done); else done();
+        return;
+      }
+      if (e.target.closest('a')) setTimeout(() => closeMailMenu(false), 0);
+      return;
+    }
+    closeMailMenu(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMailMenu(true); });
+  addEventListener('scroll', () => closeMailMenu(false), { passive: true });
+  addEventListener('resize', () => closeMailMenu(false));
 
   // ---------- scroll reveal ----------
   const revealEls = document.querySelectorAll('.reveal');
