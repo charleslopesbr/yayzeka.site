@@ -286,6 +286,8 @@
   .brief-grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px 28px; margin-bottom:30px; }
   @media (max-width:640px){ .brief-grid{ grid-template-columns:1fr; } }
   .brief-grid > label:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .brief-other{ grid-column:1 / -1; }
+  .brief-other[hidden]{ display:none; }
   .brief label > span, .brief legend{ display:block; margin-bottom:6px; font-size:13px; font-weight:500; color:var(--muted); }
   .brief input:not([type=checkbox]):not([type=range]), .brief select, .brief textarea{
     width:100%; background:transparent; color:var(--ink);
@@ -531,7 +533,7 @@
           <li class="c-who"><span data-pt="Artista" data-en="Artist">Artist</span>Ryutherunner</li>
           <li data-draft><span>Director</span>?</li>
           <li data-draft><span>Year</span>?</li>
-          <li class="c-role"><span data-pt="Função" data-en="Role">Role</span>VFX</li>
+          <li class="c-role"><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="VFX, assistente de montagem" data-en="VFX, assistant editor">VFX, assistant editor</span></li>
         </ul>
         <a class="card-link" href="https://www.youtube.com/watch?v=3ygfmZvcUL8" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
       </div>
@@ -709,6 +711,8 @@
             <option value="Film / short" data-pt="Filme / curta" data-en="Film / short">Film / short</option>
             <option value="Other" data-pt="Outro" data-en="Other">Other</option>
           </select></label>
+        <label class="brief-other" hidden><span data-pt="Qual tipo de projeto? *" data-en="What kind of project? *">What kind of project? *</span>
+          <input name="Project type (other)" data-pt-ph="ex.: videoclipe ao vivo, documentário, trailer" data-en-ph="e.g. live session, documentary, trailer" placeholder="e.g. live session, documentary, trailer"></label>
       </div>
 
       <fieldset class="brief-services">
@@ -1089,6 +1093,19 @@
   });
   budgetNum.addEventListener('input', () => { budgetRange.value = Math.min(+budgetNum.value || 0, +budgetRange.max); });
 
+  // "Other" project type: show a field to describe it.
+  const typeSelect = briefForm.querySelector('select[name="Project type"]');
+  const otherWrap = briefForm.querySelector('.brief-other');
+  const otherInput = otherWrap.querySelector('input');
+  function toggleOther() {
+    const on = typeSelect.value === 'Other';
+    otherWrap.hidden = !on;
+    otherInput.required = on;
+    if (on) otherInput.focus();
+    else otherInput.classList.remove('invalid');
+  }
+  typeSelect.addEventListener('change', toggleOther);
+
   briefForm.addEventListener('submit', async e => {
     e.preventDefault();
     let ok = true;
@@ -1104,6 +1121,8 @@
 
     const data = Object.fromEntries(new FormData(briefForm));
     data.Services = [...services].map(s => s.value).join(', ');
+    if (data['Project type'] === 'Other') data['Project type'] = 'Other: ' + data['Project type (other)'].trim();
+    delete data['Project type (other)'];
     delete data['Services[]'];
     const amount = +budgetNum.value || 0;
     data.Budget = amount ? amount.toLocaleString('en-US', { maximumFractionDigits: 8 }) + ' ' + budgetCur.value : 'Not sure yet';
@@ -1119,7 +1138,7 @@
       });
       if (!res.ok) throw new Error(res.status);
       briefForm.reset();
-      setCurrency(); budgetRange.value = 0;
+      setCurrency(); budgetRange.value = 0; toggleOther();
       briefStatus.textContent = t("Thanks! Your brief was sent. I'll get back to you soon.", 'Valeu! Seu briefing foi enviado. Eu respondo em breve.');
     } catch (err) {
       briefStatus.innerHTML = t('Something went wrong. Please email me at ', 'Algo deu errado. Me mande um e-mail em ') +
