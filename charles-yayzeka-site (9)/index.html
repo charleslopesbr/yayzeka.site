@@ -198,6 +198,19 @@
   .reel-play:hover{ background:rgba(11,11,12,0.15); }
   .reel iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3; }
 
+  /* ---------- TABS ---------- */
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
+  .tab{
+    background:transparent; color:var(--paper); cursor:pointer;
+    border:1px solid var(--line); padding:12px 20px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    transition:border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .tab:hover{ border-color:var(--paper); }
+  .tab[aria-selected="true"]{ background:var(--paper); color:var(--ink); border-color:var(--paper); }
+  .tab-empty{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-bottom:36px; max-width:70ch; }
+  [data-cat][hidden], .tab[hidden], .tab-empty[hidden]{ display:none !important; }
+
   /* ---------- WORK GRID ---------- */
   /* 3 columns on desktop so 3, 6 or 9 projects fill complete rows. */
   .work-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:48px 28px; }
@@ -449,11 +462,19 @@
     <p data-draft class="card-link" style="border:0">Draft: waiting for the YouTube or Vimeo link of the reel. Until then it opens on Instagram.</p>
   </div>
 
+  <div class="tabs reveal" role="tablist" aria-label="Filter projects">
+    <button class="tab" role="tab" type="button" data-tab="color" data-pt="Color grading" data-en="Color grading">Color grading</button>
+    <button class="tab" role="tab" type="button" data-tab="vfx">VFX</button>
+    <button class="tab" role="tab" type="button" data-tab="brands" data-pt="Marcas" data-en="Brands">Brands</button>
+  </div>
+  <p class="tab-empty" data-draft hidden>Draft: no project is tagged "color" yet. Tell me which ones are color grading work and they will show up here. On the live site this tab stays hidden while it is empty.</p>
+
   <div class="work-grid">
     <!-- PROJECT CARD TEMPLATE (copy one <article> per project; 6 to 9 total).
+         data-cat = which tab shows it: color, vfx or brands (more than one: data-cat="color vfx").
          Category tag: Music video / Advertising / Social.
          Credits: only fill in data that is confirmed. Remove any <li> you don't have.
-    <article class="card reveal">
+    <article class="card reveal" data-cat="vfx">
       <a class="frame" href="FULL_VIDEO_URL" target="_blank" rel="noopener" aria-label="Watch TITLE">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/NAME-poster.jpg" data-src="videos/NAME.mp4"></video>
         <span class="tag">Advertising</span>
@@ -471,7 +492,7 @@
     </article>
     -->
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="vfx">
       <a class="frame" href="https://www.youtube.com/watch?v=nJ7Fnm-7hdg" target="_blank" rel="noopener" aria-label="Watch MØVIE on YouTube">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/projeto-01-poster.jpg" data-src="videos/projeto-01.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
@@ -489,11 +510,9 @@
       </div>
     </article>
 
-    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
-         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
-    <article class="card reveal">
-      <a class="frame no-preview" href="https://www.instagram.com/p/Dgiuhm6mmwj/" target="_blank" rel="noopener" aria-label="Watch CHARLIE BROWN JR on Instagram">
-        <span class="np-title">CHARLIE BROWN JR</span>
+    <article class="card reveal" data-cat="vfx">
+      <a class="frame" href="https://www.instagram.com/p/Dgiuhm6mmwj/" target="_blank" rel="noopener" aria-label="Watch CHARLIE BROWN JR on Instagram">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/charlie-brown-jr-poster.jpg" data-src="videos/charlie-brown-jr.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
       </a>
@@ -509,11 +528,9 @@
       </div>
     </article>
 
-    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
-         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
-    <article class="card reveal">
-      <a class="frame no-preview" href="https://www.instagram.com/p/DgagAmjmn88/" target="_blank" rel="noopener" aria-label="Watch DIAMANTES ARTIFICIAIS on Instagram">
-        <span class="np-title">DIAMANTES ARTIFICIAIS</span>
+    <article class="card reveal" data-cat="vfx">
+      <a class="frame" href="https://www.instagram.com/p/DgagAmjmn88/" target="_blank" rel="noopener" aria-label="Watch DIAMANTES ARTIFICIAIS on Instagram">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/diamantes-artificiais-poster.jpg" data-src="videos/diamantes-artificiais.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
       </a>
@@ -529,11 +546,9 @@
       </div>
     </article>
 
-    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
-         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
-    <article class="card reveal">
-      <a class="frame no-preview" href="#based" aria-label="See the BASED videos">
-        <span class="np-title">BASED</span>
+    <article class="card reveal" data-cat="brands">
+      <a class="frame" href="#based" aria-label="See the BASED videos">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/based-poster.jpg" data-src="videos/based.mp4"></video>
         <span class="tag" data-pt="Redes" data-en="Social">Social</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
       </a>
@@ -548,7 +563,7 @@
       </div>
     </article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="vfx">
       <a class="frame" href="https://www.youtube.com/watch?v=1gp4JrBeOjk" target="_blank" rel="noopener" aria-label="Watch SHAWTYWANNAFCK on YouTube">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/projeto-03-poster.jpg" data-src="videos/projeto-03.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
@@ -565,7 +580,7 @@
       </div>
     </article>
 
-    <article class="card reveal">
+    <article class="card reveal" data-cat="vfx">
       <a class="frame" href="https://www.instagram.com/p/DWkCcbeGoxv/" target="_blank" rel="noopener" aria-label="Watch I Rot, I Rot. on Instagram">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/projeto-02-poster.jpg" data-src="videos/projeto-02.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
@@ -585,7 +600,7 @@
 
   <!-- BASED: TikTok videos. To add or remove one, edit the ids in data-tiktok
        (the number at the end of tiktok.com/@based/video/NUMBER), separated by spaces. -->
-  <div class="social reveal" id="based"
+  <div class="social reveal" id="based" data-cat="brands"
     data-tiktok="7712139950862519565 7711056165894966558 7708462984619625742 7705459257033903373 7704039190974958861 7692107179385523469 7691433835539614989 7682859288913546510 7682489242186009869 7678955966913613069">
     <div class="social-head">
       <h3 data-pt="Conteúdo para a BASED" data-en="Social content for BASED">Social content for BASED</h3>
@@ -822,6 +837,43 @@
     }, { rootMargin: '400px 0px' });
     socialIO.observe(social);
   }
+
+  // ---------- project tabs: Color grading / VFX / Brands ----------
+  const tabs = [...document.querySelectorAll('.tab')];
+  const catItems = [...document.querySelectorAll('#work [data-cat]')];
+  const tabEmpty = document.querySelector('.tab-empty');
+  const isDraft = document.documentElement.classList.contains('draft');
+  const countFor = cat => catItems.filter(el => el.dataset.cat.split(/\s+/).includes(cat)).length;
+
+  function showTab(cat) {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === cat;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+    });
+    catItems.forEach(el => {
+      el.hidden = !el.dataset.cat.split(/\s+/).includes(cat);
+      if (!el.hidden) el.classList.add('in');
+    });
+    tabEmpty.hidden = countFor(cat) > 0;
+  }
+
+  // A tab with no projects stays hidden on the live site (shown in ?draft mode).
+  tabs.forEach(t => { if (!countFor(t.dataset.tab) && !isDraft) t.hidden = true; });
+  const firstTab = tabs.find(t => !t.hidden && countFor(t.dataset.tab)) || tabs[0];
+  showTab(firstTab.dataset.tab);
+
+  tabs.forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  document.querySelector('.tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const visible = tabs.filter(t => !t.hidden);
+    const i = visible.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = visible[(i + (e.key === 'ArrowRight' ? 1 : visible.length - 1)) % visible.length];
+    next.focus(); showTab(next.dataset.tab);
+  });
+  // Links like the BASED card (#based) switch to the right tab first.
+  document.querySelectorAll('a[href="#based"]').forEach(a => a.addEventListener('click', () => showTab('brands')));
 
   // ---------- scroll reveal ----------
   const revealEls = document.querySelectorAll('.reveal');
