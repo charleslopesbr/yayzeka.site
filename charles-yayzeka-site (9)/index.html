@@ -141,6 +141,7 @@
     text-shadow:0 1px 12px rgba(0,0,0,0.45); transition:opacity .4s ease;
   }
   .hero-pane.swap figcaption{ opacity:0; }
+  .hero-pane figcaption[hidden]{ display:none; }
   .hero-pane figcaption .who{ font-weight:400; opacity:0.75; }
   .hero::after{
     content:''; position:absolute; inset:auto 0 0 0; height:55%; z-index:1; pointer-events:none;
@@ -412,7 +413,7 @@
 <section class="hero" aria-label="Showreel">
   <!-- HERO: one project clip at a time. The clips are listed in HERO_CLIPS (script at the bottom). -->
   <div class="hero-split" aria-hidden="true">
-    <figure class="hero-pane"><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
+    <figure class="hero-pane"><video muted loop playsinline preload="none"></video><figcaption hidden></figcaption></figure>
   </div>
   <div class="hero-text">
     <p class="hero-eyebrow" data-pt="São Paulo, Brasil · Trabalho para o mundo todo" data-en="São Paulo, Brazil · Working worldwide">São Paulo, Brazil · Working worldwide</p>
