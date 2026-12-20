@@ -232,6 +232,17 @@
   }
   .card:hover .play-icon, .frame:focus-visible .play-icon{ opacity:1; }
   .play-icon svg{ width:42px; height:42px; }
+  /* Card without a preview clip yet: shows the title over the panel. */
+  .frame.no-preview{
+    display:flex; align-items:flex-end; padding:18px;
+    background:linear-gradient(150deg, #1d1d20 0%, #0e0e0f 100%);
+    border:1px solid var(--line);
+  }
+  .frame.no-preview .np-title{
+    font-family:'Anton', sans-serif; font-size:clamp(22px, 2.4vw, 32px);
+    line-height:1; opacity:0.9; transition:opacity .3s ease;
+  }
+  .card:hover .frame.no-preview .np-title{ opacity:0.4; }
 
   .card-meta{ margin-top:14px; }
   .card-title{ font-family:'Anton', sans-serif; font-weight:400; font-size:20px; letter-spacing:0.01em; }
@@ -462,6 +473,65 @@
           <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
         </ul>
         <a class="card-link" href="https://www.youtube.com/watch?v=nJ7Fnm-7hdg" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
+      </div>
+    </article>
+
+    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
+         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
+    <article class="card reveal">
+      <a class="frame no-preview" href="https://www.instagram.com/p/Dgiuhm6mmwj/" target="_blank" rel="noopener" aria-label="Watch CHARLIE BROWN JR on Instagram">
+        <span class="np-title">CHARLIE BROWN JR</span>
+        <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title">CHARLIE BROWN JR</h3>
+        <ul class="credits">
+          <li><span data-pt="Artista" data-en="Artist">Artist</span>ryutherunner</li>
+          <li data-draft><span>Director</span>?</li>
+          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
+        </ul>
+        <a class="card-link" href="https://www.instagram.com/p/Dgiuhm6mmwj/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
+      </div>
+    </article>
+
+    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
+         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
+    <article class="card reveal">
+      <a class="frame no-preview" href="https://www.instagram.com/p/DgagAmjmn88/" target="_blank" rel="noopener" aria-label="Watch DIAMANTES ARTIFICIAIS on Instagram">
+        <span class="np-title">DIAMANTES ARTIFICIAIS</span>
+        <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title">DIAMANTES ARTIFICIAIS</h3>
+        <ul class="credits">
+          <li><span data-pt="Artista" data-en="Artist">Artist</span>ryutherunner</li>
+          <li data-draft><span>Director</span>?</li>
+          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
+        </ul>
+        <a class="card-link" href="https://www.instagram.com/p/DgagAmjmn88/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
+      </div>
+    </article>
+
+    <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
+         <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
+    <article class="card reveal">
+      <a class="frame no-preview" href="https://vt.tiktok.com/ZS9ax1PbFaApS-cgqWq/" target="_blank" rel="noopener" aria-label="Watch BASED on TikTok">
+        <span class="np-title">BASED</span>
+        <span class="tag" data-pt="Redes" data-en="Social">Social</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title">BASED</h3>
+        <ul class="credits">
+          <li><span data-pt="Cliente" data-en="Client">Client</span>BASED</li>
+          <li data-draft><span>Year</span>?</li>
+          <li data-draft><span>Role</span>? (Edit / Color / VFX)</li>
+        </ul>
+        <a class="card-link" href="https://vt.tiktok.com/ZS9ax1PbFaApS-cgqWq/" target="_blank" rel="noopener" data-pt="Ver a playlist no TikTok ↗" data-en="Watch the TikTok playlist ↗">Watch the TikTok playlist ↗</a>
       </div>
     </article>
 
