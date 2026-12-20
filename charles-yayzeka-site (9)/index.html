@@ -378,6 +378,48 @@
   .meter{ display:flex; align-items:flex-end; gap:2px; height:14px; opacity:0.6; }
   .meter span{ width:2px; background:var(--fog); }
 
+  /* ---------- BRIEF FORM ---------- */
+  .contact-cta{ margin-bottom:40px; }
+  dialog.brief{
+    width:min(760px, 100% - 32px); max-height:calc(100% - 32px); margin:auto;
+    background:var(--panel); color:var(--paper);
+    border:1px solid var(--line); padding:0;
+  }
+  dialog.brief::backdrop{ background:rgba(0,0,0,0.75); }
+  .brief-form{ padding:clamp(22px, 4vw, 40px); }
+  .brief-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  .brief-head h2{ font-family:'Anton', sans-serif; font-weight:400; font-size:clamp(30px, 4vw, 44px); line-height:1; }
+  .brief-close{ background:none; border:0; color:var(--paper); font-size:32px; line-height:1; cursor:pointer; opacity:0.7; }
+  .brief-close:hover{ opacity:1; }
+  .brief-intro{ margin:12px 0 28px; opacity:0.8; line-height:1.6; }
+  .brief-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin-bottom:22px; }
+  @media (max-width:640px){ .brief-grid{ grid-template-columns:1fr; } }
+  .brief label > span, .brief legend{
+    display:block; margin-bottom:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted);
+  }
+  .brief input:not([type=checkbox]), .brief select, .brief textarea{
+    width:100%; background:var(--ink); color:var(--paper);
+    border:1px solid var(--line); padding:12px 14px;
+    font:inherit; font-size:15px; border-radius:0;
+  }
+  .brief input:focus, .brief select:focus, .brief textarea:focus{ outline:none; border-color:var(--paper); }
+  .brief input[type=date]{ color-scheme:dark; }
+  .brief textarea{ resize:vertical; min-height:120px; }
+  .brief .invalid{ border-color:#e5484d !important; }
+  .brief-services{ border:0; margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px 22px; }
+  .brief-services legend{ width:100%; float:left; }
+  .brief-services label{ display:flex; align-items:center; gap:8px; cursor:pointer; font-size:15px; }
+  .brief-services input{ accent-color:var(--paper); width:16px; height:16px; }
+  .brief .brief-services label > span{ display:inline; margin:0; font-family:inherit; font-size:15px; letter-spacing:0; text-transform:none; color:var(--paper); }
+  .brief-services.invalid legend{ color:#e5484d; }
+  .brief-full{ display:block; margin-bottom:26px; }
+  .brief-foot{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .brief-foot .btn{ cursor:pointer; }
+  .brief-foot .btn:disabled{ opacity:0.5; cursor:wait; }
+  .brief-status{ font-size:14px; line-height:1.5; }
+  .brief-honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+
   /* ---------- DRAFT MODE ----------
      Anything with [data-draft] is hidden on the live site. Open the page with
      ?draft at the end of the URL to see these placeholders while reviewing. */
@@ -428,9 +470,9 @@
     data-en="Video editor, colorist and VFX artist. I cut and finish music videos, ads and social content.">Video editor, colorist and VFX artist. I cut and finish music videos, ads and social content.</p>
 
   <div class="btn-row">
-    <a class="btn btn-primary" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief">
+    <a class="btn btn-primary js-open-brief" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
-      <span data-pt="Me mande um e-mail" data-en="Email me">Email me</span>
+      <span data-pt="Começar um projeto" data-en="Start a project">Start a project</span>
     </a>
     <a class="btn btn-ghost" href="https://ig.me/m/yayzeka" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
@@ -615,7 +657,7 @@
   <div class="work-cta reveal">
     <p data-pt="Tem material para editar?" data-en="Have footage to edit?">Have footage to edit?</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief"><span data-pt="Começar um projeto" data-en="Start a project">Start a project</span></a>
+      <a class="btn btn-primary js-open-brief" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief"><span data-pt="Começar um projeto" data-en="Start a project">Start a project</span></a>
       <a class="btn btn-ghost" href="https://ig.me/m/yayzeka" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
@@ -681,6 +723,10 @@
         data-en="I quote per project, with revisions included. Send me the brief and I'll reply with a fixed price and timeline.">I quote per project, with revisions included. Send me the brief and I'll reply with a fixed price and timeline.</span>
     </p>
 
+    <div class="btn-row contact-cta">
+      <a class="btn btn-primary js-open-brief" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief"><span data-pt="Pedir um orçamento" data-en="Get a quote">Get a quote</span></a>
+    </div>
+
     <div class="contact-rows">
       <a class="contact-row" href="mailto:charlesjuniorbr@gmail.com?subject=Project%20brief">
         <span class="contact-label">E-mail</span>
@@ -703,6 +749,75 @@
   <div class="meter" aria-hidden="true"></div>
   <span data-pt="Edição, cor e VFX de São Paulo." data-en="Editing, color and VFX from São Paulo.">Editing, color and VFX from São Paulo.</span>
 </footer>
+
+<!-- PROJECT BRIEF FORM
+     Sends to the e-mail below through FormSubmit (formsubmit.co, free, no account).
+     The first time someone submits, FormSubmit e-mails an activation link to this
+     address: click it once and every brief after that arrives in the inbox. -->
+<dialog class="brief" id="brief" aria-labelledby="brief-title">
+  <form class="brief-form" action="https://formsubmit.co/ajax/charlesjuniorbr@gmail.com" method="POST" novalidate>
+    <div class="brief-head">
+      <h2 id="brief-title" data-pt="Começar um projeto" data-en="Start a project">Start a project</h2>
+      <button type="button" class="brief-close" aria-label="Close">&times;</button>
+    </div>
+    <p class="brief-intro" data-pt="Me conte sobre o projeto. Eu respondo com preço fechado e prazo." data-en="Tell me about the project. I'll reply with a fixed price and timeline.">Tell me about the project. I'll reply with a fixed price and timeline.</p>
+
+    <input type="hidden" name="_subject" value="New project brief from yayzeka.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" class="brief-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="brief-grid">
+      <label><span data-pt="Nome *" data-en="Name *">Name *</span>
+        <input name="Name" required autocomplete="name"></label>
+      <label><span data-pt="E-mail *" data-en="Email *">Email *</span>
+        <input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-pt="Empresa / artista" data-en="Company / artist">Company / artist</span>
+        <input name="Company" autocomplete="organization"></label>
+      <label><span data-pt="Tipo de projeto *" data-en="Project type *">Project type *</span>
+        <select name="Project type" required>
+          <option value="" data-pt="Escolha" data-en="Choose">Choose</option>
+          <option value="Music video" data-pt="Clipe" data-en="Music video">Music video</option>
+          <option value="Ad / commercial" data-pt="Publicidade" data-en="Ad / commercial">Ad / commercial</option>
+          <option value="Social content" data-pt="Conteúdo para redes" data-en="Social content">Social content</option>
+          <option value="Film / short" data-pt="Filme / curta" data-en="Film / short">Film / short</option>
+          <option value="Other" data-pt="Outro" data-en="Other">Other</option>
+        </select></label>
+    </div>
+
+    <fieldset class="brief-services">
+      <legend data-pt="O que você precisa *" data-en="What you need *">What you need *</legend>
+      <label><input type="checkbox" name="Services[]" value="Edit"> <span data-pt="Edição" data-en="Edit">Edit</span></label>
+      <label><input type="checkbox" name="Services[]" value="VFX"> VFX</label>
+      <label><input type="checkbox" name="Services[]" value="Color grading"> Color grading</label>
+    </fieldset>
+
+    <div class="brief-grid">
+      <label><span data-pt="Prazo" data-en="Deadline">Deadline</span>
+        <input name="Deadline" type="date"></label>
+      <label><span data-pt="Orçamento" data-en="Budget">Budget</span>
+        <select name="Budget">
+          <option value="" data-pt="Escolha" data-en="Choose">Choose</option>
+          <option value="Under $500" data-pt="Até US$ 500" data-en="Under $500">Under $500</option>
+          <option value="$500 to $1,500" data-pt="US$ 500 a 1.500" data-en="$500 to $1,500">$500 to $1,500</option>
+          <option value="$1,500 to $5,000" data-pt="US$ 1.500 a 5.000" data-en="$1,500 to $5,000">$1,500 to $5,000</option>
+          <option value="Over $5,000" data-pt="Acima de US$ 5.000" data-en="Over $5,000">Over $5,000</option>
+          <option value="Not sure yet" data-pt="Ainda não sei" data-en="Not sure yet">Not sure yet</option>
+        </select></label>
+      <label><span data-pt="Duração / quantidade de vídeos" data-en="Length / number of videos">Length / number of videos</span>
+        <input name="Length" placeholder="e.g. 3 min, or 10 × 30 s"></label>
+      <label><span data-pt="Links (material, referências)" data-en="Links (footage, references)">Links (footage, references)</span>
+        <input name="Links" placeholder="Drive, Dropbox, YouTube..."></label>
+    </div>
+
+    <label class="brief-full"><span data-pt="Sobre o projeto *" data-en="About the project *">About the project *</span>
+      <textarea name="Message" rows="5" required></textarea></label>
+
+    <div class="brief-foot">
+      <button type="submit" class="btn btn-primary"><span data-pt="Enviar" data-en="Send">Send</span></button>
+      <p class="brief-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</dialog>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -843,6 +958,61 @@
   });
   // Links like the BASED card (#based) switch to the right tab first.
   document.querySelectorAll('a[href="#based"]').forEach(a => a.addEventListener('click', () => showTab('brands')));
+
+  // ---------- project brief form (FormSubmit → e-mail) ----------
+  const brief = document.getElementById('brief');
+  const briefForm = brief.querySelector('form');
+  const briefStatus = brief.querySelector('.brief-status');
+  const pt = () => document.documentElement.lang !== 'en';
+  const t = (en, ptText) => pt() ? ptText : en;
+
+  document.querySelectorAll('.js-open-brief').forEach(a => a.addEventListener('click', e => {
+    if (typeof brief.showModal !== 'function') return; // very old browsers keep the mailto link
+    e.preventDefault();
+    briefStatus.textContent = '';
+    brief.showModal();
+    briefForm.querySelector('input[name=Name]').focus();
+  }));
+  brief.querySelector('.brief-close').addEventListener('click', () => brief.close());
+  brief.addEventListener('click', e => { if (e.target === brief) brief.close(); });
+
+  briefForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = true;
+    briefForm.querySelectorAll('[required]').forEach(f => {
+      const bad = !f.value.trim() || (f.type === 'email' && !f.checkValidity());
+      f.classList.toggle('invalid', bad);
+      if (bad) ok = false;
+    });
+    const services = briefForm.querySelectorAll('input[name="Services[]"]:checked');
+    briefForm.querySelector('.brief-services').classList.toggle('invalid', !services.length);
+    if (!services.length) ok = false;
+    if (!ok) { briefStatus.textContent = t('Please fill in the required fields.', 'Preencha os campos obrigatórios.'); return; }
+
+    const data = Object.fromEntries(new FormData(briefForm));
+    data.Services = [...services].map(s => s.value).join(', ');
+    delete data['Services[]'];
+    data._replyto = data.email;
+    const btn = briefForm.querySelector('button[type=submit]');
+    btn.disabled = true;
+    briefStatus.textContent = t('Sending...', 'Enviando...');
+    try {
+      const res = await fetch(briefForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(res.status);
+      briefForm.reset();
+      briefStatus.textContent = t("Thanks! Your brief was sent. I'll get back to you soon.", 'Valeu! Seu briefing foi enviado. Eu respondo em breve.');
+    } catch (err) {
+      briefStatus.innerHTML = t('Something went wrong. Please email me at ', 'Algo deu errado. Me mande um e-mail em ') +
+        '<a href="mailto:charlesjuniorbr@gmail.com" style="text-decoration:underline">charlesjuniorbr@gmail.com</a>.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  briefForm.addEventListener('input', e => e.target.classList.remove('invalid'));
 
   // ---------- scroll reveal ----------
   const revealEls = document.querySelectorAll('.reveal');
