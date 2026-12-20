@@ -414,6 +414,16 @@
   .brief .brief-services label > span{ display:inline; margin:0; font-family:inherit; font-size:15px; letter-spacing:0; text-transform:none; color:var(--paper); }
   .brief-services.invalid legend{ color:#e5484d; }
   .brief-full{ display:block; margin-bottom:26px; }
+  .brief-grid > label:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .brief-budget{ margin-bottom:22px; }
+  .budget-row{ display:flex; align-items:center; gap:20px; }
+  .budget-num{ position:relative; flex:0 0 170px; }
+  .budget-num span{ position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:15px; pointer-events:none; }
+  .brief .budget-num input{ padding-left:52px; -moz-appearance:textfield; }
+  .budget-num input::-webkit-outer-spin-button, .budget-num input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  #budget-range{ flex:1; accent-color:var(--paper); height:24px; cursor:pointer; }
+  .budget-hint{ margin-top:8px; font-size:13px; color:var(--muted); }
+  @media (max-width:640px){ .budget-row{ flex-direction:column; align-items:stretch; gap:12px; } .budget-num{ flex:none; } }
   .brief-foot{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
   .brief-foot .btn{ cursor:pointer; }
   .brief-foot .btn:disabled{ opacity:0.5; cursor:wait; }
@@ -591,7 +601,7 @@
       </div>
     </article>
 
-    <article class="card reveal" data-cat="vfx">
+    <article class="card reveal" data-cat="vfx color">
       <a class="frame" href="https://www.youtube.com/watch?v=1gp4JrBeOjk" target="_blank" rel="noopener" aria-label="Watch SHAWTYWANNAFCK on YouTube">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/projeto-03-poster.jpg" data-src="videos/projeto-03.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
@@ -602,7 +612,7 @@
         <ul class="credits">
           <li><span data-pt="Artista" data-en="Artist">Artist</span>Vents</li>
           <li data-draft><span>Year</span>?</li>
-          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Direção, VFX" data-en="Direction, VFX">Direction, VFX</span></li>
+          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Direção, edição, cor, VFX" data-en="Direction, edit, color, VFX">Direction, edit, color, VFX</span></li>
         </ul>
         <a class="card-link" href="https://www.youtube.com/watch?v=1gp4JrBeOjk" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
       </div>
@@ -658,6 +668,40 @@
           <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
         </ul>
         <a class="card-link" href="https://www.youtube.com/watch?v=6x_EF5QMXOY" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
+      </div>
+    </article>
+
+    <article class="card reveal" data-cat="color">
+      <a class="frame" href="https://www.instagram.com/p/DSaMmPUEZ00/" target="_blank" rel="noopener" aria-label="Watch RED BULL on Instagram">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/redbull-poster.jpg" data-src="videos/redbull.mp4"></video>
+        <span class="tag" data-pt="Comercial" data-en="Ad">Ad</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title">RED BULL</h3>
+        <ul class="credits">
+          <li><span data-pt="Cliente" data-en="Client">Client</span>Red Bull</li>
+          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Cor" data-en="Color">Color</span></li>
+        </ul>
+        <a class="card-link" href="https://www.instagram.com/p/DSaMmPUEZ00/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
+      </div>
+    </article>
+
+    <article class="card reveal" data-cat="color">
+      <a class="frame" href="https://www.instagram.com/p/DRvG9HOEVEL/" target="_blank" rel="noopener" aria-label="Watch LUX on Instagram">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/lux-poster.jpg" data-src="videos/lux.mp4"></video>
+        <span class="tag" data-pt="Comercial" data-en="Ad">Ad</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title">LUX</h3>
+        <ul class="credits">
+          <li><span data-pt="Cliente" data-en="Client">Client</span>Kapital Denim</li>
+          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Cor" data-en="Color">Color</span></li>
+        </ul>
+        <a class="card-link" href="https://www.instagram.com/p/DRvG9HOEVEL/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
       </div>
     </article>
 
@@ -827,18 +871,18 @@
       <label><input type="checkbox" name="Services[]" value="Color grading"> Color grading</label>
     </fieldset>
 
+    <div class="brief-budget">
+      <label for="budget-num"><span data-pt="Orçamento (US$)" data-en="Budget (US$)">Budget (US$)</span></label>
+      <div class="budget-row">
+        <div class="budget-num"><span aria-hidden="true">US$</span><input id="budget-num" type="number" min="0" step="50" inputmode="numeric" placeholder="0"></div>
+        <input id="budget-range" type="range" min="0" max="20000" step="250" value="0" aria-label="Budget">
+      </div>
+      <p class="budget-hint" data-pt="Digite o valor ou arraste a barra. Pode deixar vazio se ainda não souber." data-en="Type an amount or drag the bar. Leave it empty if you're not sure yet.">Type an amount or drag the bar. Leave it empty if you're not sure yet.</p>
+    </div>
+
     <div class="brief-grid">
       <label><span data-pt="Prazo" data-en="Deadline">Deadline</span>
         <input name="Deadline" type="date"></label>
-      <label><span data-pt="Orçamento" data-en="Budget">Budget</span>
-        <select name="Budget">
-          <option value="" data-pt="Escolha" data-en="Choose">Choose</option>
-          <option value="Under $500" data-pt="Até US$ 500" data-en="Under $500">Under $500</option>
-          <option value="$500 to $1,500" data-pt="US$ 500 a 1.500" data-en="$500 to $1,500">$500 to $1,500</option>
-          <option value="$1,500 to $5,000" data-pt="US$ 1.500 a 5.000" data-en="$1,500 to $5,000">$1,500 to $5,000</option>
-          <option value="Over $5,000" data-pt="Acima de US$ 5.000" data-en="Over $5,000">Over $5,000</option>
-          <option value="Not sure yet" data-pt="Ainda não sei" data-en="Not sure yet">Not sure yet</option>
-        </select></label>
       <label><span data-pt="Duração / quantidade de vídeos" data-en="Length / number of videos">Length / number of videos</span>
         <input name="Length" placeholder="e.g. 3 min, or 10 × 30 s"></label>
       <label><span data-pt="Links (material, referências)" data-en="Links (footage, references)">Links (footage, references)</span>
@@ -1012,6 +1056,15 @@
   brief.querySelector('.brief-close').addEventListener('click', () => brief.close());
   brief.addEventListener('click', e => { if (e.target === brief) brief.close(); });
 
+  const budgetNum = document.getElementById('budget-num');
+  const budgetRange = document.getElementById('budget-range');
+  budgetRange.addEventListener('input', () => {
+    const v = +budgetRange.value;
+    budgetNum.value = v ? v : '';
+    if (v >= +budgetRange.max) budgetNum.value = budgetRange.max;
+  });
+  budgetNum.addEventListener('input', () => { budgetRange.value = Math.min(+budgetNum.value || 0, +budgetRange.max); });
+
   briefForm.addEventListener('submit', async e => {
     e.preventDefault();
     let ok = true;
@@ -1028,6 +1081,8 @@
     const data = Object.fromEntries(new FormData(briefForm));
     data.Services = [...services].map(s => s.value).join(', ');
     delete data['Services[]'];
+    const amount = Math.round(+budgetNum.value || 0);
+    data.Budget = amount ? 'US$ ' + amount.toLocaleString('en-US') : 'Not sure yet';
     data._replyto = data.email;
     const btn = briefForm.querySelector('button[type=submit]');
     btn.disabled = true;
@@ -1040,6 +1095,7 @@
       });
       if (!res.ok) throw new Error(res.status);
       briefForm.reset();
+      budgetRange.value = 0;
       briefStatus.textContent = t("Thanks! Your brief was sent. I'll get back to you soon.", 'Valeu! Seu briefing foi enviado. Eu respondo em breve.');
     } catch (err) {
       briefStatus.innerHTML = t('Something went wrong. Please email me at ', 'Algo deu errado. Me mande um e-mail em ') +
