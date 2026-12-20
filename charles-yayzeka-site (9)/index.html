@@ -293,9 +293,7 @@
   .work-cta p{ font-family:'Anton', sans-serif; font-size:clamp(24px, 3vw, 34px); }
 
   /* ---------- SOCIAL PROOF ---------- */
-  .worked-with{ display:flex; flex-wrap:wrap; gap:10px 28px; align-items:baseline; font-size:18px; }
-  .worked-with .mono{ font-size:11px; color:var(--muted); }
-  .testimonials{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; margin-top:48px; }
+  .testimonials{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; }
   .testimonials figure{ border-left:1px solid var(--line); padding-left:24px; }
   .testimonials blockquote{ font-size:18px; line-height:1.6; }
   .testimonials figcaption{ margin-top:14px; font-size:11px; color:var(--muted); }
@@ -459,7 +457,6 @@
         <span data-pt="Assistir ao reel 2025" data-en="Watch the 2025 reel">Watch the 2025 reel</span>
       </button>
     </div>
-    <p data-draft class="card-link" style="border:0">Draft: waiting for the YouTube or Vimeo link of the reel. Until then it opens on Instagram.</p>
   </div>
 
   <div class="tabs reveal" role="tablist" aria-label="Filter projects">
@@ -618,13 +615,8 @@
   </div>
 </section>
 
-<!-- SOCIAL PROOF: hidden on the live site until the names and quotes are approved.
-     To publish, remove data-draft from the parts you want to show. -->
+<!-- TESTIMONIALS: hidden on the live site. Paste real quotes, then remove data-draft. -->
 <section id="clients" data-draft>
-  <div class="worked-with reveal">
-    <span class="mono" data-pt="Trabalhei com" data-en="Worked with">Worked with</span>
-    <span>Yung Fazo</span><span>Southsidesilhouette</span><span>Vents</span><span>Che</span><span>BASED</span>
-  </div>
   <div class="testimonials reveal">
     <figure>
       <blockquote>[Testimonial text, exactly as the client wrote it]</blockquote>
@@ -691,15 +683,6 @@
       <a class="contact-row" href="https://instagram.com/yayzeka" target="_blank" rel="noopener">
         <span class="contact-label">Instagram</span>
         <span class="contact-value">@yayzeka</span>
-      </a>
-      <!-- Fill in the real URLs, then remove data-draft. -->
-      <a class="contact-row" href="#" target="_blank" rel="noopener" data-draft>
-        <span class="contact-label">LinkedIn</span>
-        <span class="contact-value">[LinkedIn URL]</span>
-      </a>
-      <a class="contact-row" href="#" target="_blank" rel="noopener" data-draft>
-        <span class="contact-label">Vimeo</span>
-        <span class="contact-value">[Vimeo URL]</span>
       </a>
       <div class="contact-row">
         <span class="contact-label" data-pt="Fuso horário" data-en="Time zone">Time zone</span>
