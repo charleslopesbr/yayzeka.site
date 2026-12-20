@@ -206,6 +206,7 @@
   }
   .tab:hover{ opacity:0.6; }
   .tab[aria-selected="true"]{ opacity:1; }
+  .tab:disabled{ opacity:0.12; cursor:default; }
   .tab-empty{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-bottom:36px; max-width:70ch; }
   [data-cat][hidden], .tab[hidden], .tab-empty[hidden]{ display:none !important; }
 
@@ -443,7 +444,7 @@
   <!-- REEL: full-width loop of the demo reel (no controls). -->
   <div class="reel" aria-hidden="true">
     <video class="lazy-video" muted loop playsinline preload="none"
-      poster="images/reel-poster.jpg" data-src="videos/reel-preview.mp4"></video>
+      poster="images/reel-loop-poster.jpg" data-src="videos/reel-loop.mp4"></video>
   </div>
 
   <div class="tabs reveal" role="tablist" aria-label="Filter projects">
@@ -476,24 +477,6 @@
     </article>
     -->
 
-    <article class="card reveal" data-cat="color">
-      <a class="frame" href="https://www.youtube.com/watch?v=_psl5iTjbCw" target="_blank" rel="noopener" aria-label="Watch FREESTYLE 2027 on YouTube">
-        <video class="lazy-video" muted loop playsinline preload="none" poster="images/lpt-zlatan-poster.jpg" data-src="videos/lpt-zlatan.mp4"></video>
-        <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
-        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
-      </a>
-      <div class="card-meta">
-        <h3 class="card-title">FREESTYLE 2027</h3>
-        <ul class="credits">
-          <li><span data-pt="Artista" data-en="Artist">Artist</span>LPT Zlatan</li>
-          <li><span data-pt="Direção" data-en="Director">Director</span>Pedro Jimenez</li>
-          <li><span data-pt="Ano" data-en="Year">Year</span>2026</li>
-          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Cor" data-en="Color">Color</span></li>
-        </ul>
-        <a class="card-link" href="https://www.youtube.com/watch?v=_psl5iTjbCw" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
-      </div>
-    </article>
-
     <article class="card reveal" data-cat="vfx">
       <a class="frame" href="https://www.youtube.com/watch?v=nJ7Fnm-7hdg" target="_blank" rel="noopener" aria-label="Watch MØVIE on YouTube">
         <video class="lazy-video" muted loop playsinline preload="none" poster="images/projeto-01-poster.jpg" data-src="videos/projeto-01.mp4"></video>
@@ -513,20 +496,20 @@
     </article>
 
     <article class="card reveal" data-cat="vfx">
-      <a class="frame" href="https://www.youtube.com/watch?v=vN0zSVZZ6Is" target="_blank" rel="noopener" aria-label="Watch CHARLIE BROWN JR on YouTube">
-        <video class="lazy-video" muted loop playsinline preload="none" poster="images/charlie-brown-jr-poster.jpg" data-src="videos/charlie-brown-jr.mp4"></video>
+      <a class="frame" href="https://www.youtube.com/watch?v=_psl5iTjbCw" target="_blank" rel="noopener" aria-label="Watch FREESTYLE 2027 on YouTube">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/lpt-zlatan-poster.jpg" data-src="videos/lpt-zlatan.mp4"></video>
         <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
       </a>
       <div class="card-meta">
-        <h3 class="card-title">CHARLIE BROWN JR</h3>
+        <h3 class="card-title">FREESTYLE 2027</h3>
         <ul class="credits">
-          <li><span data-pt="Artista" data-en="Artist">Artist</span>ryutherunner</li>
-          <li data-draft><span>Director</span>?</li>
-          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Artista" data-en="Artist">Artist</span>LPT Zlatan</li>
+          <li><span data-pt="Direção" data-en="Director">Director</span>Pedro Jimenez</li>
+          <li><span data-pt="Ano" data-en="Year">Year</span>2026</li>
           <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
         </ul>
-        <a class="card-link" href="https://www.youtube.com/watch?v=vN0zSVZZ6Is" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
+        <a class="card-link" href="https://www.youtube.com/watch?v=_psl5iTjbCw" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
       </div>
     </article>
 
@@ -548,20 +531,21 @@
       </div>
     </article>
 
-    <article class="card reveal" data-cat="brands">
-      <a class="frame" href="#based" aria-label="See the BASED videos">
-        <video class="lazy-video" muted loop playsinline preload="none" poster="images/based-poster.jpg" data-src="videos/based.mp4"></video>
-        <span class="tag" data-pt="Redes" data-en="Social">Social</span>
+    <article class="card reveal" data-cat="vfx">
+      <a class="frame" href="https://www.youtube.com/watch?v=vN0zSVZZ6Is" target="_blank" rel="noopener" aria-label="Watch CHARLIE BROWN JR on YouTube">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/charlie-brown-jr-poster.jpg" data-src="videos/charlie-brown-jr.mp4"></video>
+        <span class="tag" data-pt="Clipe" data-en="Music video">Music video</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
       </a>
       <div class="card-meta">
-        <h3 class="card-title"><img class="brand-logo" src="images/based-logo.svg" alt="BASED" width="132" height="30"></h3>
+        <h3 class="card-title">CHARLIE BROWN JR</h3>
         <ul class="credits">
-          <li><span data-pt="Cliente" data-en="Client">Client</span>BASED</li>
+          <li><span data-pt="Artista" data-en="Artist">Artist</span>ryutherunner</li>
+          <li data-draft><span>Director</span>?</li>
           <li data-draft><span>Year</span>?</li>
-          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Edição" data-en="Edit">Edit</span></li>
+          <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
         </ul>
-        <a class="card-link" href="#based" data-pt="Ver os vídeos ↓" data-en="See the videos ↓">See the videos ↓</a>
+        <a class="card-link" href="https://www.youtube.com/watch?v=vN0zSVZZ6Is" target="_blank" rel="noopener" data-pt="Ver no YouTube ↗" data-en="Watch on YouTube ↗">Watch on YouTube ↗</a>
       </div>
     </article>
 
@@ -596,6 +580,23 @@
           <li><span data-pt="Função" data-en="Role">Role</span>VFX</li>
         </ul>
         <a class="card-link" href="https://www.instagram.com/p/DWkCcbeGoxv/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
+      </div>
+    </article>
+
+    <article class="card reveal" data-cat="brands">
+      <a class="frame" href="#based" aria-label="See the BASED videos">
+        <video class="lazy-video" muted loop playsinline preload="none" poster="images/based-poster.jpg" data-src="videos/based.mp4"></video>
+        <span class="tag" data-pt="Redes" data-en="Social">Social</span>
+        <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
+      </a>
+      <div class="card-meta">
+        <h3 class="card-title"><img class="brand-logo" src="images/based-logo.svg" alt="BASED" width="132" height="30"></h3>
+        <ul class="credits">
+          <li><span data-pt="Cliente" data-en="Client">Client</span>BASED</li>
+          <li data-draft><span>Year</span>?</li>
+          <li><span data-pt="Função" data-en="Role">Role</span><span class="role" data-pt="Edição" data-en="Edit">Edit</span></li>
+        </ul>
+        <a class="card-link" href="#based" data-pt="Ver os vídeos ↓" data-en="See the videos ↓">See the videos ↓</a>
       </div>
     </article>
   </div>
@@ -826,8 +827,8 @@
     tabEmpty.hidden = countFor(cat) > 0;
   }
 
-  // A tab with no projects stays hidden on the live site (shown in ?draft mode).
-  tabs.forEach(t => { if (!countFor(t.dataset.tab) && !isDraft) t.hidden = true; });
+  // A tab with no projects yet is shown dimmed and can't be selected.
+  tabs.forEach(t => { if (!countFor(t.dataset.tab)) { t.disabled = true; t.setAttribute('aria-disabled', 'true'); } });
   const firstTab = tabs.find(t => !t.hidden && countFor(t.dataset.tab)) || tabs[0];
   showTab(firstTab.dataset.tab);
 
