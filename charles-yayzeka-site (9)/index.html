@@ -263,16 +263,14 @@
   .social-row .tile{ scroll-snap-align:start; aspect-ratio:9/16; background:var(--panel); position:relative; overflow:hidden; }
   .social-row iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 
-  /* "More on Instagram" link after the cards */
-  .more-ig{
-    margin-top:56px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
-    padding:22px 28px; border:1px solid var(--ink); border-radius:999px;
-    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  /* Last card: "More projects on my Instagram" */
+  .more-frame{
+    display:flex; flex-direction:column; justify-content:space-between; padding:clamp(18px, 2vw, 28px);
+    background:var(--ink); color:var(--paper); transition:background .25s ease;
   }
-  .more-ig-text{ font-size:clamp(18px, 1.8vw, 26px); font-weight:500; letter-spacing:-0.03em; }
-  .more-ig-handle{ font-size:15px; font-weight:500; }
-  .more-ig:hover{ background:var(--ink); color:var(--paper); }
-  @media (max-width:640px){ .more-ig{ border-radius:24px; padding:18px 20px; } }
+  .more-text{ font-size:clamp(24px, 2.4vw, 38px); font-weight:500; letter-spacing:-0.04em; line-height:1; max-width:11ch; }
+  .more-handle{ align-self:flex-end; font-size:15px; font-weight:500; }
+  .more-frame:hover{ background:var(--accent); }
 
   /* ---------- CTA + BRIEF FORM ---------- */
   .work-cta{
@@ -659,6 +657,13 @@
         <a class="card-link" href="#based" data-pt="Ver os vídeos ↓" data-en="See the videos ↓">See the videos ↓</a>
       </div>
     </article>
+    <!-- Last card in every tab: link to Instagram (not counted in the tab numbers). -->
+    <article class="card card-more reveal" data-cat="vfx brands color">
+      <a class="frame more-frame" href="https://instagram.com/yayzeka" target="_blank" rel="noopener">
+        <span class="more-text" data-pt="Tem mais projetos no meu Instagram" data-en="More projects on my Instagram">More projects on my Instagram</span>
+        <span class="more-handle">@yayzeka ↗</span>
+      </a>
+    </article>
   </div>
 
   <!-- BASED: TikTok videos. To add or remove one, edit the ids in data-tiktok
@@ -672,11 +677,6 @@
     </div>
     <div class="social-row"></div>
   </div>
-
-  <a class="more-ig reveal" href="https://instagram.com/yayzeka" target="_blank" rel="noopener">
-    <span class="more-ig-text" data-pt="Tem mais projetos no meu Instagram" data-en="More projects on my Instagram">More projects on my Instagram</span>
-    <span class="more-ig-handle">@yayzeka ↗</span>
-  </a>
 
   <div class="work-cta reveal">
     <p data-pt="Tem material para editar?" data-en="Have footage to edit?">Have footage to edit?</p>
@@ -1012,7 +1012,7 @@
   const catItems = [...document.querySelectorAll('#work [data-cat]')];
   const tabEmpty = document.querySelector('.tab-empty');
   const isDraft = document.documentElement.classList.contains('draft');
-  const countFor = cat => catItems.filter(el => el.dataset.cat.split(/\s+/).includes(cat)).length;
+  const countFor = cat => catItems.filter(el => !el.classList.contains('card-more') && el.dataset.cat.split(/\s+/).includes(cat)).length;
 
   function showTab(cat) {
     tabs.forEach(t => {
