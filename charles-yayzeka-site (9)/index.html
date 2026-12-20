@@ -161,6 +161,7 @@
     position:absolute; right:var(--pad); bottom:clamp(28px, 5vh, 56px); z-index:2;
     list-style:none; display:flex; gap:4px;
   }
+  .hero-index[hidden]{ display:none; }
   .hero-index button{
     background:none; border:0; color:#fff; cursor:pointer; padding:6px 4px;
     font:inherit; font-size:13px; font-weight:500; opacity:0.45; transition:opacity .2s ease;
@@ -861,14 +862,7 @@
   // ---------- hero: one clip at a time, the next one every few seconds ----------
   // To change the hero, edit this list: [video, poster, title, artist or client].
   const HERO_CLIPS = [
-    ['videos/projeto-01.mp4', 'images/projeto-01-poster.jpg', 'MØVIE', 'Yung Fazo'],
-    ['videos/prada.mp4', 'images/prada-poster.jpg', 'PRADA', 'paymeskrilla & ffawty'],
-    ['videos/redbull.mp4', 'images/redbull-poster.jpg', 'RED BULL', 'Red Bull'],
-    ['videos/lpt-zlatan.mp4', 'images/lpt-zlatan-poster.jpg', 'FREESTYLE 2027', 'LPT Zlatan'],
-    ['videos/lux.mp4', 'images/lux-poster.jpg', 'LUX', 'Kapital Denim'],
-    ['videos/diamantes-artificiais.mp4', 'images/diamantes-artificiais-poster.jpg', 'DIAMANTES ARTIFICIAIS', 'ryutherunner'],
-    ['videos/et.mp4', 'images/et-poster.jpg', 'E.T', 'Ro$ama'],
-    ['videos/projeto-03.mp4', 'images/projeto-03-poster.jpg', 'SHAWTYWANNAFCK', 'Vents']
+    ['videos/projeto-01.mp4', 'images/projeto-01-poster.jpg', 'MØVIE', 'Yung Fazo']
   ];
   const hero = document.querySelector('.hero');
   const pane = hero.querySelector('.hero-pane');
@@ -876,6 +870,7 @@
   const heroCap = pane.querySelector('figcaption');
   const heroIndex = hero.querySelector('.hero-index');
   let heroAt = -1, heroTimer = null, heroVisible = true;
+  if (HERO_CLIPS.length < 2) heroIndex.hidden = true; // one clip: no numbers
   HERO_CLIPS.forEach((c, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
@@ -892,7 +887,7 @@
     const [src, poster, title, who] = HERO_CLIPS[i];
     const load = () => {
       heroVideo.poster = poster; heroVideo.src = src;
-      heroCap.innerHTML = '<span>' + String(i + 1).padStart(2, '0') + '</span><b></b><span class="who"></span>';
+      heroCap.innerHTML = (HERO_CLIPS.length > 1 ? '<span>' + String(i + 1).padStart(2, '0') + '</span>' : '') + '<b></b><span class="who"></span>';
       heroCap.querySelector('b').textContent = title;
       heroCap.querySelector('.who').textContent = who;
       if (!reduceMotion) heroVideo.play().catch(() => {});
@@ -905,7 +900,7 @@
   }
   function restartHero() {
     clearInterval(heroTimer);
-    if (reduceMotion || !heroVisible) return;
+    if (reduceMotion || !heroVisible || HERO_CLIPS.length < 2) return;
     heroTimer = setInterval(() => showClip((heroAt + 1) % HERO_CLIPS.length), 6000);
   }
   showClip(0); restartHero();
