@@ -259,6 +259,19 @@
   }
   .card-link:hover{ border-color:var(--paper); }
 
+  /* ---------- SOCIAL ROW (TikTok players, 9:16) ---------- */
+  .social{ margin-top:80px; }
+  .social-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  .social-head h3{ font-family:'Anton', sans-serif; font-weight:400; font-size:clamp(22px, 2.6vw, 30px); }
+  .social-head a{ font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .social-row{
+    display:grid; grid-auto-flow:column; grid-auto-columns:clamp(220px, 22vw, 300px); gap:16px;
+    overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:14px;
+    scrollbar-color:var(--line) transparent;
+  }
+  .social-row .tile{ scroll-snap-align:start; aspect-ratio:9/16; background:var(--panel); border:1px solid var(--line); position:relative; }
+  .social-row iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
   /* CTA right after the work list */
   .work-cta{
     margin-top:72px; padding-top:40px; border-top:1px solid var(--line);
@@ -519,7 +532,7 @@
     <!-- Preview clip pending: when the mp4 arrives, replace the <span class="np-title"> with
          <video class="lazy-video" ...> (see template above) and remove "no-preview". -->
     <article class="card reveal">
-      <a class="frame no-preview" href="https://vt.tiktok.com/ZS9ax1PbFaApS-cgqWq/" target="_blank" rel="noopener" aria-label="Watch BASED on TikTok">
+      <a class="frame no-preview" href="#based" aria-label="See the BASED videos">
         <span class="np-title">BASED</span>
         <span class="tag" data-pt="Redes" data-en="Social">Social</span>
         <span class="play-icon"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="#f5f4f0"/><path d="M17 13v16l12-8z" fill="#f5f4f0"/></svg></span>
@@ -531,7 +544,7 @@
           <li data-draft><span>Year</span>?</li>
           <li data-draft><span>Role</span>? (Edit / Color / VFX)</li>
         </ul>
-        <a class="card-link" href="https://vt.tiktok.com/ZS9ax1PbFaApS-cgqWq/" target="_blank" rel="noopener" data-pt="Ver a playlist no TikTok ↗" data-en="Watch the TikTok playlist ↗">Watch the TikTok playlist ↗</a>
+        <a class="card-link" href="#based" data-pt="Ver os vídeos ↓" data-en="See the videos ↓">See the videos ↓</a>
       </div>
     </article>
 
@@ -568,6 +581,17 @@
         <a class="card-link" href="https://www.instagram.com/p/DWkCcbeGoxv/" target="_blank" rel="noopener" data-pt="Ver no Instagram ↗" data-en="View on Instagram ↗">View on Instagram ↗</a>
       </div>
     </article>
+  </div>
+
+  <!-- BASED: TikTok videos. To add or remove one, edit the ids in data-tiktok
+       (the number at the end of tiktok.com/@based/video/NUMBER), separated by spaces. -->
+  <div class="social reveal" id="based"
+    data-tiktok="7712139950862519565 7711056165894966558 7708462984619625742 7705459257033903373 7704039190974958861 7692107179385523469 7691433835539614989 7682859288913546510 7682489242186009869 7678955966913613069">
+    <div class="social-head">
+      <h3 data-pt="Conteúdo para a BASED" data-en="Social content for BASED">Social content for BASED</h3>
+      <a href="https://www.tiktok.com/@based" target="_blank" rel="noopener" data-pt="Ver no TikTok ↗" data-en="View on TikTok ↗">View on TikTok ↗</a>
+    </div>
+    <div class="social-row"></div>
   </div>
 
   <div class="work-cta reveal">
@@ -776,6 +800,28 @@
     preview.pause();
     frame.appendChild(iframe);
   });
+
+  // ---------- BASED TikTok row: players load only when the row nears the screen ----------
+  const social = document.querySelector('#based');
+  if (social) {
+    const row = social.querySelector('.social-row');
+    const ids = social.dataset.tiktok.trim().split(/\s+/).filter(Boolean);
+    ids.forEach(() => { const t = document.createElement('div'); t.className = 'tile'; row.appendChild(t); });
+    const socialIO = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      socialIO.disconnect();
+      row.querySelectorAll('.tile').forEach((tile, i) => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.tiktok.com/player/v1/' + ids[i] + '?description=0&music_info=0&rel=0&controls=1';
+        f.title = 'BASED TikTok video ' + (i + 1);
+        f.loading = 'lazy';
+        f.allow = 'fullscreen; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        tile.appendChild(f);
+      });
+    }, { rootMargin: '400px 0px' });
+    socialIO.observe(social);
+  }
 
   // ---------- scroll reveal ----------
   const revealEls = document.querySelectorAll('.reveal');
