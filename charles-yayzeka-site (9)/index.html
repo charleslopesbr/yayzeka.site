@@ -1169,25 +1169,39 @@
     const btn = briefForm.querySelector('button[type=submit]');
     btn.disabled = true;
     briefStatus.textContent = t('Sending...', 'Enviando...');
-    try {
-      const res = await fetch(briefForm.action, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: data
-      });
+    const sent = () => {
+      briefForm.reset();
+      setCurrency(); budgetRange.value = 0; toggleOther();
+      briefStatus.textContent = t("Thanks! Your brief was sent. I'll get back to you soon.", 'Valeu! Seu briefing foi enviado. Eu respondo em breve.');
+      btn.disabled = false;
+    };
+    const failed = () => {
+      // the brief goes into the e-mail link, so nothing typed is lost
+      const body = rows.filter(([, v]) => v && String(v).trim()).map(([k, v]) => k + ': ' + String(v).trim()).join('\n');
+      const href = 'mailto:charlesjuniorbr@gmail.com?subject=' + encodeURIComponent(data.get('subject')) + '&body=' + encodeURIComponent(body);
+      briefStatus.innerHTML = t('Something went wrong. Please email me at ', 'Algo deu errado. Me mande um e-mail em ') +
+        '<a style="text-decoration:underline">charlesjuniorbr@gmail.com</a>.';
+      briefStatus.querySelector('a').href = href;
+      btn.disabled = false;
+    };
+    // the request keeps going in the background (keepalive) even if the page is left
+    const request = fetch(briefForm.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data,
+      keepalive: true
+    }).then(async res => {
       if (!res.ok) throw new Error(res.status);
       // only trust an explicit success from the form service
       const out = await res.json().catch(() => ({}));
       if (String(out.success) !== 'true') throw new Error(out.message || 'not sent');
-      briefForm.reset();
-      setCurrency(); budgetRange.value = 0; toggleOther();
-      briefStatus.textContent = t("Thanks! Your brief was sent. I'll get back to you soon.", 'Valeu! Seu briefing foi enviado. Eu respondo em breve.');
-    } catch (err) {
-      briefStatus.innerHTML = t('Something went wrong. Please email me at ', 'Algo deu errado. Me mande um e-mail em ') +
-        '<a href="mailto:charlesjuniorbr@gmail.com" style="text-decoration:underline">charlesjuniorbr@gmail.com</a>.';
-    } finally {
-      btn.disabled = false;
-    }
+    });
+    // the visitor never waits more than 3 s: if the service is slow, confirm at 3 s
+    // and only take it back if the service then reports a failure
+    let confirmed = false;
+    const slow = setTimeout(() => { confirmed = true; sent(); }, 3000);
+    request.then(() => { clearTimeout(slow); if (!confirmed) sent(); })
+           .catch(() => { clearTimeout(slow); failed(); });
   });
   briefForm.addEventListener('input', e => e.target.classList.remove('invalid'));
 
