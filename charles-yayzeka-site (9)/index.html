@@ -19,6 +19,7 @@
 <meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.web3forms.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
 <style>
   :root{
@@ -712,8 +713,6 @@
       <p class="brief-intro" id="brief-title" data-pt="Me conte sobre o projeto. Eu respondo com preço fechado e prazo." data-en="Tell me about the project. I'll reply with a fixed price and timeline.">Tell me about the project. I'll reply with a fixed price and timeline.</p>
 
       <input type="hidden" name="access_key" value="0b2f1e7e-05ee-426d-83e7-2a4982a04975">
-      <input type="hidden" name="subject" value="New project brief from yayzeka.com">
-      <input type="hidden" name="from_name" value="yayzeka.com">
       <input type="checkbox" name="botcheck" class="brief-honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="brief-grid">
@@ -1139,24 +1138,42 @@
     if (!services.length) ok = false;
     if (!ok) { briefStatus.textContent = t('Please fill in the required fields.', 'Preencha os campos obrigatórios.'); return; }
 
-    const data = Object.fromEntries(new FormData(briefForm));
-    data.Services = [...services].map(s => s.value).join(', ');
-    if (data['Project type'] === 'Other') data['Project type'] = 'Other: ' + data['Project type (other)'].trim();
-    delete data['Project type (other)'];
-    delete data['Services[]'];
-    const amount = +budgetNum.value || 0;
-    data.Budget = amount ? amount.toLocaleString('en-US', { maximumFractionDigits: 8 }) + ' ' + budgetCur.value : 'Not sure yet';
-    data.replyto = data.email;
     if (briefForm.botcheck.checked) return; // bot
-    delete data.botcheck;
+    const f = Object.fromEntries(new FormData(briefForm));
+    let type = f['Project type'];
+    if (type === 'Other') type = 'Other: ' + f['Project type (other)'].trim();
+    const amount = +budgetNum.value || 0;
+    const budget = amount ? amount.toLocaleString('en-US', { maximumFractionDigits: 8 }) + ' ' + budgetCur.value : 'A definir';
+    const deadline = f.Deadline ? f.Deadline.split('-').reverse().join('/') : '';
+    // the e-mail lists the fields in this order; empty ones are left out
+    const rows = [
+      ['Cliente', f.Name.trim()],
+      ['E-mail', f.email.trim()],
+      ['Empresa / artista', f.Company],
+      ['Tipo de projeto', type],
+      ['Serviços', [...services].map(s => s.value).join(' · ')],
+      ['Orçamento', budget],
+      ['Prazo', deadline],
+      ['Duração', f.Length],
+      ['Links', f.Links],
+      ['Mensagem', f.Message.trim()],
+      ['Idioma do site', document.documentElement.lang === 'en' ? 'English' : 'Português']
+    ];
+    // a URL-encoded body (not JSON) keeps this a simple request: no CORS preflight, so it is sent faster
+    const data = new URLSearchParams();
+    data.append('access_key', f.access_key);
+    data.append('subject', 'Novo projeto: ' + [f.Name.trim(), type, budget].join(' · '));
+    data.append('from_name', 'Site yayzeka.com');
+    data.append('replyto', f.email.trim());
+    rows.forEach(([k, v]) => { if (v && String(v).trim()) data.append(k, String(v).trim()); });
     const btn = briefForm.querySelector('button[type=submit]');
     btn.disabled = true;
     briefStatus.textContent = t('Sending...', 'Enviando...');
     try {
       const res = await fetch(briefForm.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        headers: { 'Accept': 'application/json' },
+        body: data
       });
       if (!res.ok) throw new Error(res.status);
       // only trust an explicit success from the form service
