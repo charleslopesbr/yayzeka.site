@@ -143,19 +143,6 @@
   .hero-pane.swap figcaption{ opacity:0; }
   .hero-pane figcaption[hidden]{ display:none; }
   .hero-pane figcaption .who{ font-weight:400; opacity:0.75; }
-  .hero-sound{
-    position:absolute; top:24px; left:var(--pad); z-index:3;
-    display:inline-flex; align-items:center; gap:8px; padding:8px 14px 8px 12px;
-    font-family:inherit; font-size:12px; font-weight:500; line-height:1; letter-spacing:0.02em; color:#fff;
-    background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.35); border-radius:999px;
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); cursor:pointer;
-    transition:background .2s ease, border-color .2s ease;
-  }
-  .hero-sound:hover{ background:rgba(0,0,0,0.55); border-color:#fff; }
-  .hero-sound .wave{ display:none; }
-  .hero-sound[aria-pressed="true"] .wave{ display:inline; }
-  .hero-sound[aria-pressed="true"] .mute{ display:none; }
-  @media (max-width:999px){ .hero-sound{ top:14px; } }
   .hero::after{
     content:''; position:absolute; inset:auto 0 0 0; height:55%; z-index:1; pointer-events:none;
     background:linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0));
@@ -458,10 +445,6 @@
   <!-- HERO: one project clip at a time. The clips are listed in HERO_CLIPS (script at the bottom). -->
   <div class="hero-split" aria-hidden="true">
     <figure class="hero-pane"><video muted loop playsinline preload="metadata"></video><figcaption hidden></figcaption></figure>
-    <button type="button" class="hero-sound" aria-pressed="false" aria-label="Sound">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span class="hero-sound-label" data-en="Sound" data-pt="Som">Sound</span>
-    </button>
   </div>
   <div class="hero-text">
     <p class="hero-eyebrow" data-pt="São Paulo, Brasil · Trabalho para o mundo todo" data-en="São Paulo, Brazil · Working worldwide">São Paulo, Brazil · Working worldwide</p>
@@ -961,14 +944,6 @@
     heroTimer = setInterval(() => showClip((heroAt + 1) % HERO_CLIPS.length), 6000);
   }
   showClip(0); restartHero();
-  // sound toggle: the reel starts muted (browsers block autoplay with sound)
-  const soundBtn = hero.querySelector('.hero-sound');
-  soundBtn.addEventListener('click', () => {
-    const on = heroVideo.muted;
-    heroVideo.muted = !on;
-    soundBtn.setAttribute('aria-pressed', on);
-    if (on) heroVideo.play().catch(() => {});
-  });
   new IntersectionObserver(([e]) => {
     heroVisible = e.isIntersecting;
     heroVisible && !reduceMotion ? heroVideo.play().catch(() => {}) : heroVideo.pause();
