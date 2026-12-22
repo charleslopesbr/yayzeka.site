@@ -708,12 +708,13 @@
   </div>
 
   <div class="brief reveal" id="brief" aria-labelledby="brief-title">
-    <form class="brief-form" action="https://formsubmit.co/ajax/charlesjuniorbr@gmail.com" method="POST" novalidate>
+    <form class="brief-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <p class="brief-intro" id="brief-title" data-pt="Me conte sobre o projeto. Eu respondo com preço fechado e prazo." data-en="Tell me about the project. I'll reply with a fixed price and timeline.">Tell me about the project. I'll reply with a fixed price and timeline.</p>
 
-      <input type="hidden" name="_subject" value="New project brief from yayzeka.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" class="brief-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="access_key" value="0b2f1e7e-05ee-426d-83e7-2a4982a04975">
+      <input type="hidden" name="subject" value="New project brief from yayzeka.com">
+      <input type="hidden" name="from_name" value="yayzeka.com">
+      <input type="checkbox" name="botcheck" class="brief-honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="brief-grid">
         <label><span data-pt="Nome *" data-en="Name *">Name *</span>
@@ -883,9 +884,8 @@
 </main>
 
 <!-- PROJECT BRIEF FORM
-     Sends to the e-mail below through FormSubmit (formsubmit.co, free, no account).
-     The first time someone submits, FormSubmit e-mails an activation link to this
-     address: click it once and every brief after that arrives in the inbox. -->
+     Sends through Web3Forms (web3forms.com, free). The access_key in the form
+     belongs to charlesjuniorbr@gmail.com: every brief arrives in that inbox. -->
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1146,7 +1146,9 @@
     delete data['Services[]'];
     const amount = +budgetNum.value || 0;
     data.Budget = amount ? amount.toLocaleString('en-US', { maximumFractionDigits: 8 }) + ' ' + budgetCur.value : 'Not sure yet';
-    data._replyto = data.email;
+    data.replyto = data.email;
+    if (briefForm.botcheck.checked) return; // bot
+    delete data.botcheck;
     const btn = briefForm.querySelector('button[type=submit]');
     btn.disabled = true;
     briefStatus.textContent = t('Sending...', 'Enviando...');
@@ -1157,7 +1159,7 @@
         body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error(res.status);
-      // FormSubmit answers 200 with success "false" when the form is not active yet
+      // only trust an explicit success from the form service
       const out = await res.json().catch(() => ({}));
       if (String(out.success) !== 'true') throw new Error(out.message || 'not sent');
       briefForm.reset();
